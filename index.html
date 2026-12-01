@@ -1,0 +1,485 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sophia Chen · Product</title>
+<meta name="description" content="Sophia Chen — Applied Economics and Management student at Cornell University, focused on product management.">
+<meta name="theme-color" content="#faeee7">
+<style>
+:root{
+  --bg:#faeee7;
+  --ink:#33272a;
+  --ink-soft:#594a4e;
+  --line:#f1d6cf;
+  --card:rgba(255,255,254,.82);
+  --lilac:#ffc6c7;
+  --peach:#ffdcd5;
+  --mint:#c3f0ca;
+  --butter:#e2f7e5;
+  --sky:#d6f3da;
+  --accent:#d9587a;
+  --green-deep:#4e9a5c;
+  --btn:#ff8ba7;
+  --main:#fffffe;
+  --accent-2:#ff8ba7;
+  --radius:28px;
+  --shadow:0 10px 30px -12px rgba(51,39,42,.22);
+  --font:ui-rounded,"SF Pro Rounded","Nunito","Quicksand",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+body{font-family:var(--font);color:var(--ink);background:var(--bg);line-height:1.6;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+::selection{background:var(--lilac)}
+
+/* ---------- floating background blobs ---------- */
+.sky{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.blob{position:absolute;border-radius:50%;filter:blur(60px);opacity:.55;animation:drift 22s ease-in-out infinite alternate}
+.blob.b1{width:46vmax;height:46vmax;background:var(--lilac);top:-14vmax;left:-12vmax}
+.blob.b2{width:38vmax;height:38vmax;background:var(--peach);top:30vh;right:-16vmax;animation-duration:28s}
+.blob.b3{width:34vmax;height:34vmax;background:var(--mint);bottom:-14vmax;left:18vw;animation-duration:25s}
+@keyframes drift{to{transform:translate(4vmax,6vmax) scale(1.12)}}
+.grain{position:absolute;inset:0;background-image:radial-gradient(rgba(51,39,42,.07) 1px,transparent 1px);background-size:22px 22px;mask-image:linear-gradient(#000,transparent 70%)}
+
+/* ---------- nav ---------- */
+.nav{position:sticky;top:0;z-index:50;padding:12px 16px}
+.nav-inner{max-width:1080px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;
+  background:rgba(255,255,255,.7);backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);
+  border:1px solid rgba(255,255,255,.9);border-radius:999px;padding:8px 8px 8px 18px;box-shadow:var(--shadow)}
+.logo{font-weight:800;text-decoration:none;font-size:1.05rem;letter-spacing:-.01em;display:flex;align-items:center;gap:8px;white-space:nowrap}
+.logo .dot{width:12px;height:12px;border-radius:50%;background:conic-gradient(var(--btn),var(--lilac),var(--mint),var(--green-deep),var(--btn));animation:spin 6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.links{display:flex;gap:2px;list-style:none}
+.links a{display:block;text-decoration:none;font-weight:600;font-size:.92rem;padding:8px 14px;border-radius:999px;color:var(--ink-soft);transition:background .25s,color .25s,transform .25s}
+.links a:hover{color:var(--ink);background:rgba(255,198,199,.55)}
+.links a.active{color:#fff;background:var(--ink)}
+.menu-btn{display:none;border:0;background:var(--ink);color:#fff;width:42px;height:42px;border-radius:50%;cursor:pointer;font-size:1.1rem}
+@media (max-width:820px){
+  .menu-btn{display:grid;place-items:center}
+  .links{position:absolute;top:calc(100% + 6px);left:16px;right:16px;flex-direction:column;gap:4px;padding:10px;
+    background:#fffffe;border-radius:24px;box-shadow:var(--shadow);border:1px solid var(--line);
+    opacity:0;transform:translateY(-8px) scale(.98);pointer-events:none;transition:.25s}
+  .links.open{opacity:1;transform:none;pointer-events:auto}
+  .links a{padding:12px 16px;font-size:1rem}
+}
+
+/* ---------- layout ---------- */
+section{max-width:1080px;margin:0 auto;padding:72px 16px}
+.hero{overflow-x:clip;overflow-y:visible}
+html{overflow-x:clip}
+.kicker{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
+.kicker::before{content:"";width:18px;height:18px;border-radius:50%;background:var(--mint);box-shadow:inset 0 0 0 4px var(--bg),0 0 0 2px var(--green-deep)}
+h2{font-size:clamp(1.9rem,5vw,2.8rem);line-height:1.1;letter-spacing:-.025em;margin-bottom:28px}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1.2)}
+.reveal.in{opacity:1;transform:none}
+
+/* ---------- hero ---------- */
+.hero{min-height:calc(100svh - 70px);display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:48px;padding-top:40px}
+.hello{display:inline-block;font-weight:700;background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:.9rem;margin-bottom:18px;box-shadow:var(--shadow)}
+.hello .wave{display:inline-block;animation:wave 2.4s ease-in-out infinite;transform-origin:70% 70%}
+@keyframes wave{0%,60%,100%{transform:rotate(0)}10%,30%{transform:rotate(14deg)}20%{transform:rotate(-8deg)}}
+.hero h1{font-size:clamp(2.8rem,9vw,5.4rem);line-height:.98;letter-spacing:-.045em;font-weight:800}
+.hero h1 .grad{background:linear-gradient(100deg,var(--accent) 0%,var(--accent-2) 35%,var(--green-deep) 65%,var(--accent) 100%);background-size:220% auto;
+  -webkit-background-clip:text;background-clip:text;color:transparent;animation:shimmer 7s linear infinite}
+@keyframes shimmer{to{background-position:220% center}}
+.hero p.lead{font-size:clamp(1.05rem,2.6vw,1.25rem);color:var(--ink-soft);max-width:34ch;margin:20px 0 28px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:700;padding:14px 22px;border-radius:999px;border:2px solid var(--ink);transition:transform .25s cubic-bezier(.3,1.6,.5,1),box-shadow .25s}
+.btn.primary{background:var(--btn);color:var(--ink);box-shadow:5px 5px 0 var(--ink)}
+.btn.ghost{background:var(--main)}
+.btn:hover{transform:translate(-2px,-3px) rotate(-1deg)}
+.btn.primary:hover{box-shadow:8px 8px 0 var(--ink)}
+
+.photo-wrap{position:relative;justify-self:center;width:min(380px,82vw);aspect-ratio:1}
+.photo-blob{position:absolute;inset:-6%;background:conic-gradient(from 0deg,var(--btn),var(--lilac),var(--mint),#9fdcab,var(--lilac),var(--btn));
+  border-radius:42% 58% 63% 37% / 41% 44% 56% 59%;animation:morph 12s ease-in-out infinite,spin 30s linear infinite;filter:saturate(1.1)}
+.photo{position:absolute;inset:4%;border-radius:47% 53% 45% 55% / 52% 46% 54% 48%;overflow:hidden;animation:morph 14s ease-in-out infinite reverse;
+  box-shadow:0 0 0 6px #fff,var(--shadow);background:linear-gradient(135deg,var(--lilac),var(--peach))}
+.photo img{width:100%;height:100%;object-fit:cover;object-position:50% 22%;transform:scale(1.02)}
+.photo .ph{position:absolute;inset:0;display:none;place-items:center;font-size:4rem;font-weight:800;color:#fff}
+.photo.fallback .ph{display:grid}
+.photo.fallback img{display:none}
+@keyframes morph{
+  0%,100%{border-radius:42% 58% 63% 37% / 41% 44% 56% 59%}
+  33%{border-radius:60% 40% 38% 62% / 55% 62% 38% 45%}
+  66%{border-radius:38% 62% 55% 45% / 62% 38% 62% 38%}}
+.sticker{position:absolute;background:#fff;border:2px solid var(--ink);border-radius:999px;padding:6px 12px;font-weight:700;font-size:.82rem;
+  box-shadow:3px 3px 0 var(--ink);white-space:nowrap;animation:bob 4s ease-in-out infinite}
+.sticker.s1{top:6%;left:-6%;transform:rotate(-8deg);background:var(--btn)}
+.sticker.s2{bottom:10%;right:-8%;animation-delay:-2s;background:var(--mint)}
+@keyframes bob{50%{translate:0 -8px}}
+
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:40px;max-width:520px}
+.stat{background:var(--card);border:1px solid #fff;border-radius:22px;padding:14px 16px;box-shadow:var(--shadow);backdrop-filter:blur(8px)}
+.stat b{display:block;font-size:clamp(1.3rem,4vw,1.7rem);letter-spacing:-.03em}
+.stat span{font-size:.78rem;color:var(--ink-soft);line-height:1.3;display:block}
+
+@media (max-width:820px){
+  .hero{grid-template-columns:1fr;text-align:left;gap:36px;min-height:auto;padding-top:24px}
+  .photo-wrap{order:-1;width:min(260px,70vw)}
+  .sticker.s1{left:-10%}
+  .sticker.s2{right:-10%}
+}
+
+/* ---------- about ---------- */
+.about-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:20px}
+.card{background:var(--card);border:1px solid #fff;border-radius:var(--radius);padding:28px;box-shadow:var(--shadow);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.about-text p{font-size:1.08rem;color:var(--ink-soft)}
+.about-text p+p{margin-top:14px}
+.about-text strong{color:var(--ink)}
+.facts{display:grid;gap:10px;list-style:none}
+.facts li{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:18px;background:#fff;border:1px solid var(--line);font-weight:600;font-size:.95rem}
+.facts .ico{flex:0 0 34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:1rem}
+.facts small{display:block;font-weight:500;color:var(--ink-soft);font-size:.82rem}
+@media (max-width:820px){.about-grid{grid-template-columns:1fr}}
+
+/* ---------- experience ---------- */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:-8px 0 24px}
+.chip{border:2px solid var(--ink);background:#fff;color:var(--ink);font:inherit;font-weight:700;font-size:.9rem;padding:8px 16px;border-radius:999px;cursor:pointer;transition:transform .2s cubic-bezier(.3,1.6,.5,1),background .2s}
+.chip:hover{transform:translateY(-2px)}
+.chip[aria-pressed="true"]{background:var(--ink);color:#fff}
+.timeline{display:grid;gap:18px}
+.job{position:relative;overflow:hidden;transition:transform .35s cubic-bezier(.2,.8,.2,1.2),box-shadow .35s}
+.job:hover{transform:translateY(-4px) rotate(-.25deg);box-shadow:0 22px 40px -18px rgba(51,39,42,.3)}
+.job::before{content:"";position:absolute;right:-60px;top:-60px;width:160px;height:160px;border-radius:50%;background:var(--tint,var(--lilac));opacity:.45;transition:transform .5s}
+.job:hover::before{transform:scale(1.25)}
+.job.hide{display:none}
+.job-head{position:relative;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.job h3{font-size:1.3rem;letter-spacing:-.02em;line-height:1.2}
+.role{font-weight:600;color:var(--accent);margin-top:2px}
+.meta{font-size:.85rem;color:var(--ink-soft);text-align:right}
+.tag-type{display:inline-block;font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:3px 10px;border-radius:999px;background:#fff;border:1px solid var(--line);margin-bottom:8px}
+.job ul{position:relative;margin-top:14px;display:grid;gap:8px;list-style:none}
+.job li{padding-left:24px;position:relative;color:var(--ink-soft)}
+.job li::before{content:"";position:absolute;left:4px;top:.62em;width:9px;height:9px;border-radius:50%;background:var(--tint,var(--lilac));box-shadow:0 0 0 3px #fff,0 0 0 4px var(--tint,var(--lilac))}
+.job li b{color:var(--ink)}
+@media (max-width:600px){.meta{text-align:left}.card{padding:22px}}
+
+/* ---------- education ---------- */
+.edu{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.school h3{font-size:1.25rem;letter-spacing:-.02em;line-height:1.25}
+.school .sub{color:var(--ink-soft);font-size:.95rem;margin-top:6px}
+.pill-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.pill{font-size:.82rem;font-weight:700;padding:6px 12px;border-radius:999px;background:var(--bg);border:1px solid var(--line)}
+.honor{grid-column:1/-1;display:flex;gap:16px;align-items:center;background:linear-gradient(120deg,#ffe1e1,#e2f7e5)}
+.honor .trophy{flex:0 0 56px;height:56px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:1.6rem;box-shadow:var(--shadow)}
+@media (max-width:820px){.edu{grid-template-columns:1fr}}
+
+/* ---------- skills ---------- */
+.skill-groups{display:grid;gap:26px}
+.skill-groups h3{font-size:.85rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:12px}
+.tags{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+.tag{display:flex;align-items:center;justify-content:center;text-align:center;min-height:56px;padding:10px 14px;border-radius:20px;font-weight:700;
+  background:var(--c,#fff);border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink);
+  transition:transform .3s cubic-bezier(.3,1.8,.5,1),box-shadow .3s;cursor:default;user-select:none}
+.tag:hover{transform:translate(-2px,-4px) rotate(var(--r,-2deg));box-shadow:6px 7px 0 var(--ink)}
+.g-tech .tag{--c:#c3f0ca}
+.g-prod .tag{--c:#ffc6c7}
+.g-lang .tag{--c:#fffffe}
+.g-int .tag{--c:#ffdcd5}
+@media (max-width:420px){.tags{grid-template-columns:repeat(2,1fr)}}
+
+/* ---------- contact ---------- */
+.contact{text-align:center;padding-bottom:40px}
+.contact-card{position:relative;overflow:hidden;background:var(--ink);color:#fff;border-radius:40px;padding:56px 24px;box-shadow:var(--shadow)}
+.contact-card::before,.contact-card::after{content:"";position:absolute;border-radius:50%;filter:blur(40px);opacity:.6}
+.contact-card::before{width:280px;height:280px;background:var(--btn);top:-100px;left:-60px}
+.contact-card::after{width:260px;height:260px;background:var(--mint);bottom:-120px;right:-40px}
+.contact-card > *{position:relative;z-index:1}
+.contact .kicker{color:var(--secondary,#ffc6c7)}
+.contact h2{color:#fff;margin-bottom:14px}
+.contact p{color:#f3dcd6;max-width:42ch;margin:0 auto 30px}
+.contact-links{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.contact .btn{border-color:#fff}
+.contact .btn.primary{background:var(--btn);color:var(--ink);border-color:var(--ink);box-shadow:5px 5px 0 var(--mint)}
+.contact .btn.ghost{background:transparent;color:#fff}
+.copied{display:inline-block;margin-top:16px;font-size:.85rem;color:var(--mint);opacity:0;transition:opacity .3s;min-height:1.2em}
+.copied.show{opacity:1}
+footer{text-align:center;color:var(--ink-soft);font-size:.85rem;padding:12px 16px 40px}
+
+/* cursor sparkle (pointer devices only) */
+.spark{position:fixed;pointer-events:none;width:8px;height:8px;border-radius:50%;z-index:100;animation:fade .8s ease-out forwards}
+@keyframes fade{to{transform:translateY(18px) scale(0);opacity:0}}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<div class="sky" aria-hidden="true"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="grain"></div></div>
+
+<header class="nav">
+  <nav class="nav-inner" aria-label="Main">
+    <a href="#home" class="logo"><span class="dot"></span>Sophia Chen</a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">☰</button>
+    <ul class="links" id="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+<!-- HERO -->
+<section id="home" class="hero">
+  <div class="reveal">
+    <span class="hello"><span class="wave">👋</span> Hi, I'm</span>
+    <h1>Sophia <span class="grad">Chen</span></h1>
+    <p class="lead">Applied Economics &amp; Management student at Cornell, building toward product management, with PM internships at Cisco and Uplifty.AI.</p>
+    <div class="cta">
+      <a class="btn primary" href="#experience">See my work →</a>
+      <a class="btn ghost" href="#contact">Say hello</a>
+    </div>
+    <div class="stats">
+      <div class="stat"><b data-count="45" data-prefix="$" data-suffix="M">$45M</b><span>est. incremental value enabled at Cisco</span></div>
+      <div class="stat"><b data-count="150" data-suffix="+">150+</b><span>CX PMs adopted my enablement guides</span></div>
+      <div class="stat"><b data-count="30" data-suffix="%">30%</b><span>rise in app satisfaction at Uplifty.AI</span></div>
+    </div>
+  </div>
+  <div class="photo-wrap reveal">
+    <div class="photo-blob" aria-hidden="true"></div>
+    <div class="photo" id="photo">
+      <img src="profile.jpg" alt="Portrait of Sophia Chen" width="708" height="900" onerror="this.parentElement.classList.add('fallback')">
+      <span class="ph" aria-hidden="true">SC</span>
+    </div>
+    <span class="sticker s1">Cornell '28</span>
+    <span class="sticker s2">PM in the making</span>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="reveal"><span class="kicker">About</span><h2>Product sense, backed by numbers.</h2></div>
+  <div class="about-grid">
+    <div class="card about-text reveal">
+      <p>I'm studying <strong>Applied Economics and Management</strong> at Cornell's Dyson School, concentrating in <strong>Business Analytics</strong> with a minor in <strong>Information Science</strong>.</p>
+      <p>I've been a <strong>Customer Experience PM intern at Cisco</strong>, where I automated a manual process spanning four teams and got five proposed features onto the Cisco IQ roadmap. Before that I led product at <strong>Uplifty.AI</strong>, owning PRDs through launch for four AI features.</p>
+      <p>I'm also building a RAG-powered research portal as founder and product lead. Away from work, you'll find me playing violin, swimming competitively, lifting, or reading literary fiction.</p>
+    </div>
+    <ul class="facts card reveal">
+      <li><span class="ico" style="background:var(--lilac)">🎓</span><div>Cornell University<small>B.S. Applied Economics &amp; Management · May 2028</small></div></li>
+      <li><span class="ico" style="background:var(--peach)">🧭</span><div>Product management<small>Cisco · Uplifty.AI · PubMed Research Portal</small></div></li>
+      <li><span class="ico" style="background:var(--mint)">🌏</span><div>Exchange at HKUST<small>Hong Kong · Spring 2027</small></div></li>
+      <li><span class="ico" style="background:var(--butter)">🏆</span><div>Top 3 of 1,300+<small>Accenture Innovation Challenge</small></div></li>
+    </ul>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="reveal"><span class="kicker">Experience</span><h2>Things I've shipped &amp; led.</h2></div>
+  <div class="filters reveal" role="group" aria-label="Filter experience">
+    <button class="chip" data-filter="all" aria-pressed="true">All</button>
+    <button class="chip" data-filter="work" aria-pressed="false">Work</button>
+    <button class="chip" data-filter="project" aria-pressed="false">Projects</button>
+    <button class="chip" data-filter="lead" aria-pressed="false">Leadership</button>
+  </div>
+  <div class="timeline">
+    <article class="card job reveal" data-type="work" style="--tint:var(--sky)">
+      <div class="job-head">
+        <div><span class="tag-type">Work</span><h3>Cisco Systems</h3><div class="role">Customer Experience Product Management Intern</div></div>
+        <div class="meta">Jun 2026 – Aug 2026<br>Research Triangle Park, NC</div>
+      </div>
+      <ul>
+        <li>Built an automation workflow that replaced a manual 4-team process for adding product families to Enterprise Agreements; processed <b>70+ requests</b>, enabling additions estimated at <b>$45M</b> in incremental value.</li>
+        <li>Identified 2 critical gaps in Cisco IQ's enterprise inventory platform (<b>300K+ customers</b>): financial visibility and asset change tracking. Partnered with legal to design a compliant financials view and got <b>all 5 proposed features</b> into the product roadmap.</li>
+        <li>Wrote company-wide Cisco IQ enablement, translating complex AI capabilities into 2 guides adopted by <b>150+ CX PMs</b>.</li>
+      </ul>
+    </article>
+    <article class="card job reveal" data-type="work" style="--tint:var(--lilac)">
+      <div class="job-head">
+        <div><span class="tag-type">Work</span><h3>Uplifty.AI</h3><div class="role">Product Management Team Lead &amp; Business Analyst Intern</div></div>
+        <div class="meta">Jul 2025 – Dec 2025<br>Remote · New York, NY</div>
+      </div>
+      <ul>
+        <li>Led 4 engineering, design, and AI/ML teams to ship <b>4 AI features</b> integrating 15 datasets; owned PRDs through launch.</li>
+        <li>Synthesized <b>5,000+ feedback points</b> and 50+ user interviews into roadmap priorities, driving a <b>30% rise</b> in app satisfaction.</li>
+      </ul>
+    </article>
+    <article class="card job reveal" data-type="project" style="--tint:var(--mint)">
+      <div class="job-head">
+        <div><span class="tag-type">Project</span><h3>PubMed Research Portal</h3><div class="role">Founder &amp; Product Lead</div></div>
+        <div class="meta">Aug 2026 – Present<br>Remote</div>
+      </div>
+      <ul>
+        <li>Built a RAG-powered research platform used by <b>20+ OlivePharmaSolutions researchers</b> to synthesize 100+ PubMed papers.</li>
+        <li>Translated researcher workflows into requirements and built an LLM extraction pipeline, saving <b>~30 hours per 50 papers</b>.</li>
+      </ul>
+    </article>
+    <article class="card job reveal" data-type="project" style="--tint:var(--butter)">
+      <div class="job-head">
+        <div><span class="tag-type">Project</span><h3>Accenture Innovation Challenge · American Red Cross</h3><div class="role">National Finalist: Top 3 Teams of 1,300+ (top 1%)</div></div>
+        <div class="meta">Jan 2026 – Mar 2026<br>Washington, DC</div>
+      </div>
+      <ul>
+        <li>Proposed a peer-led redesign of ARC's Youth Ambassador Program to scale from 51 ambassadors to <b>360+ across 45 campuses</b>.</li>
+        <li>Ran a 101-student survey and synthesized 50+ sources, finding 46% had considered volunteering but only 6% planned to.</li>
+        <li>Built Monte Carlo and geospatial models projecting <b>260K students reached</b> and 10.5K long-term volunteers at ~$5 per student.</li>
+      </ul>
+    </article>
+    <article class="card job reveal" data-type="lead" style="--tint:var(--peach)">
+      <div class="job-head">
+        <div><span class="tag-type">Leadership</span><h3>Cornell AI Strategy Club</h3><div class="role">Director of Member Relations</div></div>
+        <div class="meta">Jan 2026 – Present<br>Ithaca, NY</div>
+      </div>
+      <ul>
+        <li>Oversee <b>5 client project teams</b> (30 members) and co-lead new member education, unblocking work and adjusting scope.</li>
+        <li>Launched a personal projects initiative and embedded it in onboarding (<b>100% participation</b>), guiding 10 members to present at the AI Summit.</li>
+        <li>Lead product and data for a marketing reconciliation tool for The Honest Company, automating a 3-person accounting team's manual process with an audit trail for accountant approval.</li>
+      </ul>
+    </article>
+    <article class="card job reveal" data-type="lead" style="--tint:var(--lilac)">
+      <div class="job-head">
+        <div><span class="tag-type">Leadership</span><h3>Cornell University · Dyson School</h3><div class="role">Teaching Assistant, AEM 2200: Business Management &amp; Organization</div></div>
+        <div class="meta">Aug 2026 – Present<br>Ithaca, NY</div>
+      </div>
+      <ul>
+        <li>Lead 18 of 113 students; coach executive-level presentations and give writing feedback that raised the average from <b>45% to 85%</b>.</li>
+      </ul>
+    </article>
+    <article class="card job reveal" data-type="lead" style="--tint:var(--sky)">
+      <div class="job-head">
+        <div><span class="tag-type">Leadership</span><h3>Applied Public Policy Strategies</h3><div class="role">Project Manager, 5-Person Team</div></div>
+        <div class="meta">Nov 2025 – May 2026<br>Ithaca, NY</div>
+      </div>
+      <ul>
+        <li>Built a compliance cost model comparing 3 regulations across 3 startup stages, estimating annual impacts from <b>$12K to $1.1M+</b>.</li>
+      </ul>
+    </article>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="reveal"><span class="kicker">Education</span><h2>Where I'm learning.</h2></div>
+  <div class="edu">
+    <div class="card school reveal">
+      <span class="tag-type">Ithaca, New York</span>
+      <h3>Cornell University, SC Johnson College of Business</h3>
+      <div class="sub">Charles H. Dyson School of Applied Economics and Management</div>
+      <div class="sub">B.S. in Applied Economics and Management, Business Analytics Concentration · Information Science Minor</div>
+      <div class="pill-row"><span class="pill">GPA 3.82</span><span class="pill">Anticipated May 2028</span></div>
+    </div>
+    <div class="card school reveal">
+      <span class="tag-type">Hong Kong</span>
+      <h3>Hong Kong University of Science and Technology (HKUST)</h3>
+      <div class="sub">School of Business and Management</div>
+      <div class="pill-row"><span class="pill">Exchange Program</span><span class="pill">Spring 2027</span></div>
+    </div>
+    <div class="card honor reveal">
+      <span class="trophy" aria-hidden="true">🏆</span>
+      <div><b>Honors: Top 3 of 1,300+, Accenture Innovation Challenge</b><div class="sub" style="color:var(--ink-soft)">Presented to Accenture and American Red Cross executives</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="reveal"><span class="kicker">Skills</span><h2>My toolkit.</h2></div>
+  <div class="skill-groups">
+    <div class="g-prod reveal"><h3>Product</h3><div class="tags">
+      <span class="tag">Figma</span><span class="tag">Jira</span><span class="tag">User Research</span><span class="tag">Excel</span><span class="tag">Roadmapping</span>
+    </div></div>
+    <div class="g-tech reveal"><h3>Technical</h3><div class="tags">
+      <span class="tag">Python</span><span class="tag">SQL</span><span class="tag">Next.js</span><span class="tag">PostgreSQL</span><span class="tag">LLM / RAG</span><span class="tag">APIs</span>
+    </div></div>
+    <div class="g-lang reveal"><h3>Languages</h3><div class="tags">
+      <span class="tag">Mandarin</span><span class="tag">Japanese (Intermediate)</span>
+    </div></div>
+    <div class="g-int reveal"><h3>Interests</h3><div class="tags">
+      <span class="tag">🎻 Violin</span><span class="tag">🏊 Competitive Swimming</span><span class="tag">🏋️ Lifting</span><span class="tag">📚 Literary Fiction</span><span class="tag">✍️ Creative Writing</span>
+    </div></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact">
+  <div class="contact-card reveal">
+    <span class="kicker">Contact</span>
+    <h2>Let's build something together.</h2>
+    <p>I'm interested in product management roles. The best way to reach me is email or LinkedIn.</p>
+    <div class="contact-links">
+      <a class="btn primary" id="email-btn" href="mailto:sc3397@cornell.edu">✉️ sc3397@cornell.edu</a>
+      <a class="btn ghost" href="https://www.linkedin.com/in/sophia-ychen" target="_blank" rel="noopener">in · LinkedIn</a>
+    </div>
+    <div class="copied" id="copied" aria-live="polite"></div>
+  </div>
+</section>
+</main>
+
+<footer>© <span id="yr">2026</span> Sophia Chen</footer>
+
+<script>
+(function(){
+  // mobile menu
+  var btn=document.querySelector('.menu-btn'),links=document.getElementById('nav-links');
+  btn.addEventListener('click',function(){
+    var open=links.classList.toggle('open');
+    btn.setAttribute('aria-expanded',open);btn.textContent=open?'✕':'☰';
+  });
+  links.addEventListener('click',function(e){
+    if(e.target.tagName==='A'){links.classList.remove('open');btn.setAttribute('aria-expanded','false');btn.textContent='☰';}
+  });
+
+  // scroll reveal
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
+
+  // active nav link
+  var navLinks=[].slice.call(document.querySelectorAll('.links a'));
+  var sections=navLinks.map(function(a){return document.querySelector(a.getAttribute('href'))});
+  function setActive(){
+    var y=window.scrollY+window.innerHeight*.35,cur=null;
+    sections.forEach(function(s,i){if(s&&s.offsetTop<=y)cur=i});
+    if(window.innerHeight+window.scrollY>=document.body.scrollHeight-4)cur=sections.length-1;
+    navLinks.forEach(function(a,i){a.classList.toggle('active',i===cur)});
+  }
+  window.addEventListener('scroll',setActive,{passive:true});setActive();
+
+  // count-up stats
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!reduce){
+    var sio=new IntersectionObserver(function(es){es.forEach(function(e){
+      if(!e.isIntersecting)return;sio.unobserve(e.target);
+      var el=e.target,n=+el.dataset.count,p=el.dataset.prefix||'',s=el.dataset.suffix||'',t0=null;
+      function step(t){if(!t0)t0=t;var k=Math.min((t-t0)/1400,1),v=Math.round(n*(1-Math.pow(1-k,3)));el.textContent=p+v+s;if(k<1)requestAnimationFrame(step)}
+      requestAnimationFrame(step);
+    })},{threshold:.6});
+    document.querySelectorAll('[data-count]').forEach(function(el){sio.observe(el)});
+  }
+
+  // experience filters
+  var chips=document.querySelectorAll('.chip'),jobs=document.querySelectorAll('.job');
+  chips.forEach(function(c){c.addEventListener('click',function(){
+    chips.forEach(function(x){x.setAttribute('aria-pressed',x===c)});
+    var f=c.dataset.filter;
+    jobs.forEach(function(j){j.classList.toggle('hide',f!=='all'&&j.dataset.type!==f);j.classList.add('in')});
+  })});
+
+  // playful tag tilt
+  document.querySelectorAll('.tag').forEach(function(t,i){t.style.setProperty('--r',(i%2?2:-2)+'deg')});
+
+  // gentle sparkle trail on pointer devices
+  if(!reduce&&matchMedia('(hover:hover) and (pointer:fine)').matches){
+    var cols=['#ff8ba7','#ffc6c7','#c3f0ca','#ff8ba7','#c3f0ca'],last=0;
+    document.addEventListener('pointermove',function(e){
+      var now=performance.now();if(now-last<45)return;last=now;
+      var s=document.createElement('span');s.className='spark';
+      s.style.left=(e.clientX-4)+'px';s.style.top=(e.clientY-4)+'px';s.style.background=cols[Math.floor(Math.random()*cols.length)];
+      document.body.appendChild(s);setTimeout(function(){s.remove()},800);
+    });
+  }
+
+  document.getElementById('yr').textContent=new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
